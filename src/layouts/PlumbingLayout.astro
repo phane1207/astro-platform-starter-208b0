@@ -1,0 +1,31 @@
+---
+import '../styles/globals.css';
+import '@fontsource-variable/inter/wght.css';
+import PlumbingHeader from '../components/PlumbingHeader.astro';
+import PlumbingFooter from '../components/PlumbingFooter.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | Sensei Plumbing</title>
+    <meta name="description" content="Professional plumbing services for residential and commercial needs." />
+  </head>
+  <body class="antialiased font-sans text-gray-900 bg-gray-50 flex flex-col min-h-screen">
+    <PlumbingHeader />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <PlumbingFooter />
+  </body>
+</html>
